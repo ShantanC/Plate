@@ -1,25 +1,71 @@
-# CODING AGENTS: READ THIS FIRST
+# PLATE — NYC Dish Rankings
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Rank the city by **dish, not restaurant**. Search one plate and get a
+definitive, opinionated map of the best places that make *that one thing*,
+#1 to #12. No feed. No login wall. No star-rating soup.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+A native **SwiftUI iOS app**, built from the Claude Design handoff in
+[`project/`](project/). The field-guide art direction — warm paper, near-black
+ink, one electric rank-red — is reproduced faithfully from the mockup.
 
-## What you should do — IMPORTANT
+## Screens
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+| # | Screen | What it does |
+|---|--------|--------------|
+| 01 | **Search / Cover** | "What do you want to eat?" over a hairline list of featured indexes. The Spicy Rigatoni Index is live. |
+| 02 | **Dish Map (hero)** | Dish headline, a desaturated street-grid map with 12 numbered rank pins, and the ranked list. Tap a pin to select it (the list scrolls to match); tap a row to open the spot. Pins drop in by rank. |
+| 03 | **Spot Detail** | Rank badge, the critic's one-line verdict (Newsreader italic), a datasheet of the essentials, and Directions (opens Apple Maps). |
+| 04 | **Share Card** | A poster-format top-5 index, presented as a sheet with a real image export (`ImageRenderer` → system share sheet). Reached via the share button on the Dish Map. |
 
-**Read `project/PLATE.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Design system
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+- **Color** — warm paper `#F3EDDF` / near-black ink `#17130F` / one electric
+  rank-red `#EA2E1B`. The accent is earned: #1 gets it, everything else stays quiet.
+- **Type** — Bricolage Grotesque (display) · JetBrains Mono (datasheet metadata)
+  · Newsreader italic (the verdict lines). Bundled in [`PLATE/Resources/Fonts`](PLATE/Resources/Fonts).
+- **Rank hierarchy** — #1 pin is large and red; 2–3 solid ink; 4+ quiet outline tokens.
+- Tokens defined in [`PLATE/Theme/Theme.swift`](PLATE/Theme/Theme.swift).
 
-## About the design files
+## Project layout
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+```
+PLATE.xcodeproj          Xcode project
+PLATE/
+  PLATEApp.swift         @main entry point
+  Models/Spot.swift      Spot model + the 12 Spicy Rigatoni spots + featured list
+  Theme/Theme.swift      Colors, fonts, tight-leading display headline helper
+  Views/
+    RootView.swift       NavigationStack + routes
+    SearchView.swift     01 — Search / cover
+    DishMapView.swift    02 — Dish Map hero (map + pins + ranked list)
+    MapView.swift        The SVG street-grid base, drawn with Canvas
+    RankTokens.swift     Rank pins + list/poster tokens (the visual hierarchy)
+    SpotDetailView.swift 03 — Spot detail
+    ShareCardView.swift  04 — Share card / poster + image export
+  Resources/Fonts/       The three type families (9 weights)
+  Assets.xcassets/       App icon, accent color, launch background
+  Info.plist
+project/                 The original Claude Design HTML/CSS/JS handoff bundle
+```
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+## Build & run
 
-## Bundle contents
+Requirements: **Xcode 15+**, iOS **17.0+** deployment target.
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `PLATE: NYC Dish Rankings` project files (HTML prototypes, assets, components)
+```bash
+open PLATE.xcodeproj
+```
+
+Select an iPhone simulator (or a device) and press **Run** (⌘R).
+
+Before archiving for the App Store, set your own **Bundle Identifier** and
+**Development Team** in *Signing & Capabilities* (the project ships with a
+placeholder `com.plate.nyc` and automatic signing).
+
+## Notes
+
+- Content is seeded (the Spicy Rigatoni Index). The other featured indexes are
+  present on the cover but not yet wired to data.
+- The map is a stylized editorial base drawn in code — not a live map tile
+  layer — matching the design's "map as a stage for the ranking" intent.
+- The app is intentionally light-mode only (a warm-paper printed-guide feel).

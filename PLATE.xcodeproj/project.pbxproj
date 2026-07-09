@@ -1,0 +1,331 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4F4C5033B2A43390719153B5 /* Models/Spot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 261080944B2A10F6D73C6C47 /* Models/Spot.swift */; };
+		254B314498C33D6C1821B2A9 /* PLATEApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D44741F0E8FE0EBB405E60 /* PLATEApp.swift */; };
+		2F906C6A5781422793D6E14D /* Theme/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2327F72F7FA8E4385BB20B51 /* Theme/Theme.swift */; };
+		8BC23590631B58A8B9D3CD1D /* Views/DishMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE85250C1D4FC957E228D73 /* Views/DishMapView.swift */; };
+		DCB127BC845B097AE8BC8677 /* Views/MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8616725913E89AA6B1D2414F /* Views/MapView.swift */; };
+		1AF33DEF09BBB63723E8B715 /* Views/RankTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015BCF59F06EC95A0B355CC0 /* Views/RankTokens.swift */; };
+		2CD88BD8B804BBE553FB0684 /* Views/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7124E43B84AF9F61524FC172 /* Views/RootView.swift */; };
+		8B658F3EB2FC0A42CA8BE85D /* Views/SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D7FB4E6F2EF15BBD3328A7 /* Views/SearchView.swift */; };
+		0569F08A1EADC74DB0478EA2 /* Views/ShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F13A200F215FCE21580BCF /* Views/ShareCardView.swift */; };
+		8AABDF3F6CA091A74E27A575 /* Views/SpotDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B613E05A8D257C39364EC40 /* Views/SpotDetailView.swift */; };
+		BF58D01D9A38201D04680633 /* Resources/Fonts/BricolageGrotesque-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 27F90B5B41D99B476D34E2EC /* Resources/Fonts/BricolageGrotesque-Bold.ttf */; };
+		1602ED7102BF7FB00FD0D76A /* Resources/Fonts/BricolageGrotesque-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3AE127BF6A0B6B33CB1308D8 /* Resources/Fonts/BricolageGrotesque-ExtraBold.ttf */; };
+		C6103C93054D6C80305719A6 /* Resources/Fonts/BricolageGrotesque-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 710C50E4DFAEB524472351DA /* Resources/Fonts/BricolageGrotesque-Light.ttf */; };
+		5C6D30C50DD5016D9C6D29A7 /* Resources/Fonts/BricolageGrotesque-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0A17F4476A91C92620A03DA9 /* Resources/Fonts/BricolageGrotesque-Medium.ttf */; };
+		1A3A05454F36D39B2B95891A /* Resources/Fonts/JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A250914D47989E99AE05C4AB /* Resources/Fonts/JetBrainsMono-Bold.ttf */; };
+		CD5890BD6C601B9B5A43227B /* Resources/Fonts/JetBrainsMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABCC775F2AF1644C076EEB2F /* Resources/Fonts/JetBrainsMono-Medium.ttf */; };
+		DF053B7A97FC1CB5BA6320B4 /* Resources/Fonts/JetBrainsMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A8E3EEC90A69630015C9B621 /* Resources/Fonts/JetBrainsMono-Regular.ttf */; };
+		60F13DDDC67A10E854EFA421 /* Resources/Fonts/Newsreader-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB24D18E6FC1247A8212A43D /* Resources/Fonts/Newsreader-Italic.ttf */; };
+		FEF347DD1AB0763D8E5AD42F /* Resources/Fonts/Newsreader-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F4E4A9E41B2408648A328A50 /* Resources/Fonts/Newsreader-MediumItalic.ttf */; };
+		D0ADC22F3C046CC76298F620 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0ECE774D106BC7700209A187 /* Assets.xcassets */; };
+		1B65ED4556900787F3C2AADF /* Preview Content/Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E45F80E9389AFD6DEE862BC7 /* Preview Content/Preview Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		261080944B2A10F6D73C6C47 /* Models/Spot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Spot.swift"; path = "Models/Spot.swift"; sourceTree = "<group>"; };
+		57D44741F0E8FE0EBB405E60 /* PLATEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PLATEApp.swift"; path = "PLATEApp.swift"; sourceTree = "<group>"; };
+		2327F72F7FA8E4385BB20B51 /* Theme/Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "Theme/Theme.swift"; sourceTree = "<group>"; };
+		3EE85250C1D4FC957E228D73 /* Views/DishMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DishMapView.swift"; path = "Views/DishMapView.swift"; sourceTree = "<group>"; };
+		8616725913E89AA6B1D2414F /* Views/MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MapView.swift"; path = "Views/MapView.swift"; sourceTree = "<group>"; };
+		015BCF59F06EC95A0B355CC0 /* Views/RankTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RankTokens.swift"; path = "Views/RankTokens.swift"; sourceTree = "<group>"; };
+		7124E43B84AF9F61524FC172 /* Views/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootView.swift"; path = "Views/RootView.swift"; sourceTree = "<group>"; };
+		B0D7FB4E6F2EF15BBD3328A7 /* Views/SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SearchView.swift"; path = "Views/SearchView.swift"; sourceTree = "<group>"; };
+		51F13A200F215FCE21580BCF /* Views/ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShareCardView.swift"; path = "Views/ShareCardView.swift"; sourceTree = "<group>"; };
+		2B613E05A8D257C39364EC40 /* Views/SpotDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpotDetailView.swift"; path = "Views/SpotDetailView.swift"; sourceTree = "<group>"; };
+		27F90B5B41D99B476D34E2EC /* Resources/Fonts/BricolageGrotesque-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BricolageGrotesque-Bold.ttf"; path = "Resources/Fonts/BricolageGrotesque-Bold.ttf"; sourceTree = "<group>"; };
+		3AE127BF6A0B6B33CB1308D8 /* Resources/Fonts/BricolageGrotesque-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BricolageGrotesque-ExtraBold.ttf"; path = "Resources/Fonts/BricolageGrotesque-ExtraBold.ttf"; sourceTree = "<group>"; };
+		710C50E4DFAEB524472351DA /* Resources/Fonts/BricolageGrotesque-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BricolageGrotesque-Light.ttf"; path = "Resources/Fonts/BricolageGrotesque-Light.ttf"; sourceTree = "<group>"; };
+		0A17F4476A91C92620A03DA9 /* Resources/Fonts/BricolageGrotesque-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BricolageGrotesque-Medium.ttf"; path = "Resources/Fonts/BricolageGrotesque-Medium.ttf"; sourceTree = "<group>"; };
+		A250914D47989E99AE05C4AB /* Resources/Fonts/JetBrainsMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "JetBrainsMono-Bold.ttf"; path = "Resources/Fonts/JetBrainsMono-Bold.ttf"; sourceTree = "<group>"; };
+		ABCC775F2AF1644C076EEB2F /* Resources/Fonts/JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "JetBrainsMono-Medium.ttf"; path = "Resources/Fonts/JetBrainsMono-Medium.ttf"; sourceTree = "<group>"; };
+		A8E3EEC90A69630015C9B621 /* Resources/Fonts/JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "JetBrainsMono-Regular.ttf"; path = "Resources/Fonts/JetBrainsMono-Regular.ttf"; sourceTree = "<group>"; };
+		CB24D18E6FC1247A8212A43D /* Resources/Fonts/Newsreader-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Newsreader-Italic.ttf"; path = "Resources/Fonts/Newsreader-Italic.ttf"; sourceTree = "<group>"; };
+		F4E4A9E41B2408648A328A50 /* Resources/Fonts/Newsreader-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Newsreader-MediumItalic.ttf"; path = "Resources/Fonts/Newsreader-MediumItalic.ttf"; sourceTree = "<group>"; };
+		0ECE774D106BC7700209A187 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		E45F80E9389AFD6DEE862BC7 /* Preview Content/Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Preview Assets.xcassets"; path = "Preview Content/Preview Assets.xcassets"; sourceTree = "<group>"; };
+		EF628918AEBCE29C4672591B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "Info.plist"; sourceTree = "<group>"; };
+		14389818311E9EFFC95493EC /* PLATE.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PLATE.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0EB9F436983BFDE3C85FBAF7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		66474652908ED2E0775E04A9 = {
+			isa = PBXGroup;
+			children = (
+				18D68FBDC9B08E0ADCC091A0 /* PLATE */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		18D68FBDC9B08E0ADCC091A0 /* PLATE */ = {
+			isa = PBXGroup;
+			children = (
+				261080944B2A10F6D73C6C47 /* Models/Spot.swift */,
+				57D44741F0E8FE0EBB405E60 /* PLATEApp.swift */,
+				2327F72F7FA8E4385BB20B51 /* Theme/Theme.swift */,
+				3EE85250C1D4FC957E228D73 /* Views/DishMapView.swift */,
+				8616725913E89AA6B1D2414F /* Views/MapView.swift */,
+				015BCF59F06EC95A0B355CC0 /* Views/RankTokens.swift */,
+				7124E43B84AF9F61524FC172 /* Views/RootView.swift */,
+				B0D7FB4E6F2EF15BBD3328A7 /* Views/SearchView.swift */,
+				51F13A200F215FCE21580BCF /* Views/ShareCardView.swift */,
+				2B613E05A8D257C39364EC40 /* Views/SpotDetailView.swift */,
+				27F90B5B41D99B476D34E2EC /* Resources/Fonts/BricolageGrotesque-Bold.ttf */,
+				3AE127BF6A0B6B33CB1308D8 /* Resources/Fonts/BricolageGrotesque-ExtraBold.ttf */,
+				710C50E4DFAEB524472351DA /* Resources/Fonts/BricolageGrotesque-Light.ttf */,
+				0A17F4476A91C92620A03DA9 /* Resources/Fonts/BricolageGrotesque-Medium.ttf */,
+				A250914D47989E99AE05C4AB /* Resources/Fonts/JetBrainsMono-Bold.ttf */,
+				ABCC775F2AF1644C076EEB2F /* Resources/Fonts/JetBrainsMono-Medium.ttf */,
+				A8E3EEC90A69630015C9B621 /* Resources/Fonts/JetBrainsMono-Regular.ttf */,
+				CB24D18E6FC1247A8212A43D /* Resources/Fonts/Newsreader-Italic.ttf */,
+				F4E4A9E41B2408648A328A50 /* Resources/Fonts/Newsreader-MediumItalic.ttf */,
+				0ECE774D106BC7700209A187 /* Assets.xcassets */,
+				E45F80E9389AFD6DEE862BC7 /* Preview Content/Preview Assets.xcassets */,
+				EF628918AEBCE29C4672591B /* Info.plist */,
+			);
+			path = "PLATE";
+			sourceTree = "<group>";
+		};
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				14389818311E9EFFC95493EC /* PLATE.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34A04005BCAF206EEC990BD9 /* PLATE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 80E10D3103B33FBE1ABB3AC8 /* Build configuration list for PBXNativeTarget "PLATE" */;
+			buildPhases = (
+				D7C1BFE7D80B8EB4BA9DF36D /* Sources */,
+				0EB9F436983BFDE3C85FBAF7 /* Frameworks */,
+				25C4D3F7D04816FB01CEFF95 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "PLATE";
+			productName = "PLATE";
+			productReference = 14389818311E9EFFC95493EC /* PLATE.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					34A04005BCAF206EEC990BD9 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = DE9897722E12636A76F08091 /* Build configuration list for PBXProject "PLATE" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 66474652908ED2E0775E04A9;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34A04005BCAF206EEC990BD9 /* PLATE */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		25C4D3F7D04816FB01CEFF95 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF58D01D9A38201D04680633 /* Resources/Fonts/BricolageGrotesque-Bold.ttf in Resources */,
+				1602ED7102BF7FB00FD0D76A /* Resources/Fonts/BricolageGrotesque-ExtraBold.ttf in Resources */,
+				C6103C93054D6C80305719A6 /* Resources/Fonts/BricolageGrotesque-Light.ttf in Resources */,
+				5C6D30C50DD5016D9C6D29A7 /* Resources/Fonts/BricolageGrotesque-Medium.ttf in Resources */,
+				1A3A05454F36D39B2B95891A /* Resources/Fonts/JetBrainsMono-Bold.ttf in Resources */,
+				CD5890BD6C601B9B5A43227B /* Resources/Fonts/JetBrainsMono-Medium.ttf in Resources */,
+				DF053B7A97FC1CB5BA6320B4 /* Resources/Fonts/JetBrainsMono-Regular.ttf in Resources */,
+				60F13DDDC67A10E854EFA421 /* Resources/Fonts/Newsreader-Italic.ttf in Resources */,
+				FEF347DD1AB0763D8E5AD42F /* Resources/Fonts/Newsreader-MediumItalic.ttf in Resources */,
+				D0ADC22F3C046CC76298F620 /* Assets.xcassets in Resources */,
+				1B65ED4556900787F3C2AADF /* Preview Content/Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D7C1BFE7D80B8EB4BA9DF36D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F4C5033B2A43390719153B5 /* Models/Spot.swift in Sources */,
+				254B314498C33D6C1821B2A9 /* PLATEApp.swift in Sources */,
+				2F906C6A5781422793D6E14D /* Theme/Theme.swift in Sources */,
+				8BC23590631B58A8B9D3CD1D /* Views/DishMapView.swift in Sources */,
+				DCB127BC845B097AE8BC8677 /* Views/MapView.swift in Sources */,
+				1AF33DEF09BBB63723E8B715 /* Views/RankTokens.swift in Sources */,
+				2CD88BD8B804BBE553FB0684 /* Views/RootView.swift in Sources */,
+				8B658F3EB2FC0A42CA8BE85D /* Views/SearchView.swift in Sources */,
+				0569F08A1EADC74DB0478EA2 /* Views/ShareCardView.swift in Sources */,
+				8AABDF3F6CA091A74E27A575 /* Views/SpotDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B42B90E8490C06A54E343411 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		BD6E07937127D10232DD22D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0EF3035076EE66E646AECC87 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PLATE/Preview Content\"";
+				INFOPLIST_FILE = "PLATE/Info.plist";
+				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_PREVIEWS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.plate.nyc";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		E3687502D27E5D3C730B2DFE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PLATE/Preview Content\"";
+				INFOPLIST_FILE = "PLATE/Info.plist";
+				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_PREVIEWS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.plate.nyc";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DE9897722E12636A76F08091 /* Build configuration list for PBXProject "PLATE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B42B90E8490C06A54E343411 /* Debug */,
+				BD6E07937127D10232DD22D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80E10D3103B33FBE1ABB3AC8 /* Build configuration list for PBXNativeTarget "PLATE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0EF3035076EE66E646AECC87 /* Debug */,
+				E3687502D27E5D3C730B2DFE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}
