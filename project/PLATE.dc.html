@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,18..72,400;1,18..72,500&display=swap" rel="stylesheet">
+<meta name="design_doc_mode" content="canvas">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  a { color: #EA2E1B; text-decoration: none; }
+  a:hover { color: #B71F10; }
+  @keyframes pindrop { from { opacity: 0; transform: translateY(-12px) scale(.35); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes slideup { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+<div style="min-width:2340px;background:#E7E0D0;padding:76px 80px 120px;font-family:'Bricolage Grotesque',sans-serif;color:#17130F;">
+
+  <!-- MASTHEAD -->
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid #17130F;padding-bottom:22px;margin-bottom:14px;max-width:2180px;">
+    <div style="display:flex;align-items:baseline;gap:20px;">
+      <span style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:.8;">PLATE</span>
+      <span style="width:15px;height:15px;background:#EA2E1B;border-radius:50%;transform:translateY(-6px);"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#6E675A;letter-spacing:1px;">NYC DISH RANKINGS<br>FIELD GUIDE / v1</span>
+    </div>
+    <div style="font-family:'Newsreader',serif;font-style:italic;font-size:22px;color:#3a352c;max-width:560px;text-align:right;line-height:1.3;">One dish. One ranked map of the city. No feed, no stars, no fluff — just where to eat, #1 to #12.</div>
+  </div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A9282;letter-spacing:1px;margin-bottom:60px;max-width:2180px;">CONCEPT SCREENS — SEARCH · DISH MAP · SPOT DETAIL · SHARE CARD &nbsp;/&nbsp; TAP ANY RANK PIN OR LIST ROW ON THE MAP SCREEN</div>
+
+  <!-- OBJECTS ROW -->
+  <div style="display:flex;align-items:flex-start;gap:72px;flex-wrap:nowrap;">
+
+    <!-- ============ 01 HOME ============ -->
+    <div style="display:flex;flex-direction:column;gap:20px;flex:0 0 auto;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#6E675A;letter-spacing:1.5px;">01 — SEARCH / THE COVER</div>
+      <div style="width:414px;background:#141210;border-radius:56px;padding:13px;box-shadow:0 46px 90px -34px rgba(20,15,10,.55),0 0 0 1px rgba(0,0,0,.5);">
+        <div style="position:relative;width:388px;height:840px;background:#F3EDDF;border-radius:44px;overflow:hidden;">
+          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:33px;background:#141210;border-radius:20px;z-index:60;"></div>
+          <div style="position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:17px 32px 0;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;">
+            <span>9:41</span>
+            <div style="display:flex;gap:7px;align-items:center;"><span style="font-size:12px;">5G</span><div style="width:23px;height:11px;border:1.6px solid #17130F;border-radius:3px;position:relative;"><div style="position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:7px;background:#17130F;border-radius:1px;"></div></div></div>
+          </div>
+
+          <div style="padding:70px 34px 0;">
+            <div style="display:flex;align-items:center;gap:11px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A9282;letter-spacing:1.5px;margin-bottom:34px;"><span style="width:9px;height:9px;background:#EA2E1B;border-radius:50%;"></span>PLATE — THE NYC INDEX</div>
+            <div style="font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:.94;">What do<br>you want<br>to eat?</div>
+            <div style="margin-top:30px;display:flex;align-items:center;gap:12px;border:2px solid #17130F;border-radius:15px;padding:16px 18px;background:#F5F0E6;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#9A9282;flex:1;">search a dish…</span>
+              <div style="width:38px;height:38px;background:#EA2E1B;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#F5F0E6;font-size:20px;font-weight:800;">→</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;margin:40px 0 6px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E675A;letter-spacing:2px;">FEATURED INDEXES</span>
+              <span style="flex:1;height:1px;background:#DDD5C4;"></span>
+            </div>
+
+            <sc-for list="{{ featured }}" as="f" hint-placeholder-count="4">
+              <div style="{{ f.rowStyle }}">
+                <div style="display:flex;align-items:baseline;gap:14px;">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:{{ f.numColor }};width:26px;">{{ f.n }}</span>
+                  <div style="flex:1;">
+                    <div style="font-size:23px;font-weight:700;letter-spacing:-.6px;line-height:1.05;">{{ f.name }}</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;letter-spacing:.5px;margin-top:7px;">{{ f.meta }}</div>
+                  </div>
+                  <span style="{{ f.tagStyle }}">{{ f.tag }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 02 DISH MAP (HERO) ============ -->
+    <div style="display:flex;flex-direction:column;gap:20px;flex:0 0 auto;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#EA2E1B;letter-spacing:1.5px;">02 — THE DISH MAP / HERO ✦</div>
+      <div style="width:414px;background:#141210;border-radius:56px;padding:13px;box-shadow:0 46px 90px -34px rgba(20,15,10,.55),0 0 0 1px rgba(0,0,0,.5);">
+        <div style="position:relative;width:388px;height:840px;background:#F3EDDF;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;">
+          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:33px;background:#141210;border-radius:20px;z-index:60;"></div>
+          <div style="position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:17px 32px 0;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;flex:0 0 auto;">
+            <span>9:41</span>
+            <div style="display:flex;gap:7px;align-items:center;"><span style="font-size:12px;">5G</span><div style="width:23px;height:11px;border:1.6px solid #17130F;border-radius:3px;position:relative;"><div style="position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:7px;background:#17130F;border-radius:1px;"></div></div></div>
+          </div>
+
+          <!-- header -->
+          <div style="padding:26px 30px 18px;flex:0 0 auto;">
+            <div style="display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E675A;letter-spacing:1.5px;margin-bottom:16px;">
+              <span style="font-size:17px;line-height:1;">‹</span> THE SPICY RIGATONI INDEX
+            </div>
+            <div style="font-size:46px;font-weight:800;letter-spacing:-2px;line-height:.9;">Spicy<br>Rigatoni</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;letter-spacing:1px;margin-top:14px;">12 SPOTS RANKED · MANHATTAN + BROOKLYN</div>
+          </div>
+
+          <!-- map -->
+          <div style="position:relative;width:100%;height:300px;flex:0 0 auto;border-top:1px solid #DDD5C4;border-bottom:1px solid #DDD5C4;overflow:hidden;background:#ECE5D4;">
+            {{ mapBase }}
+            <sc-for list="{{ pins }}" as="p" hint-placeholder-count="12">
+              <button style="{{ p.style }}" onClick="{{ p.onClick }}">{{ p.rank }}</button>
+            </sc-for>
+            <div style="position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to top,rgba(236,229,212,.9),rgba(236,229,212,0));"></div>
+            <div style="position:absolute;left:20px;bottom:12px;display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E675A;letter-spacing:1px;"><span style="width:15px;height:15px;background:#EA2E1B;border-radius:50%;display:inline-block;"></span>= #1 PICK</div>
+          </div>
+
+          <!-- list -->
+          <div style="flex:1;overflow-y:auto;padding:6px 0 20px;">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+              <button style="{{ r.rowStyle }}" onClick="{{ r.onClick }}">
+                <span style="{{ r.tokenStyle }}">{{ r.rank }}</span>
+                <span style="flex:1;text-align:left;min-width:0;">
+                  <span style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+                    <span style="font-size:19px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.name }}</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;white-space:nowrap;">{{ r.dist }}</span>
+                  </span>
+                  <span style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9A9282;letter-spacing:1px;margin:5px 0 6px;">{{ r.hood }}</span>
+                  <span style="display:block;font-family:'Newsreader',serif;font-style:italic;font-size:15px;color:#4a453b;line-height:1.35;">{{ r.line }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 03 SPOT DETAIL ============ -->
+    <div style="display:flex;flex-direction:column;gap:20px;flex:0 0 auto;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#6E675A;letter-spacing:1.5px;">03 — SPOT DETAIL <span style="color:#9A9282;">(reflects selection)</span></div>
+      <div style="width:414px;background:#141210;border-radius:56px;padding:13px;box-shadow:0 46px 90px -34px rgba(20,15,10,.55),0 0 0 1px rgba(0,0,0,.5);">
+        <div style="position:relative;width:388px;height:840px;background:#F3EDDF;border-radius:44px;overflow:hidden;">
+          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:33px;background:#141210;border-radius:20px;z-index:60;"></div>
+
+          <!-- photo -->
+          <div style="position:relative;height:344px;background:repeating-linear-gradient(135deg,#E4DCCA,#E4DCCA 11px,#DCD3BF 11px,#DCD3BF 22px);display:flex;align-items:flex-end;">
+            <div style="position:absolute;top:17px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 30px;z-index:50;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:#17130F;">
+              <span style="font-size:20px;">‹</span>
+              <span style="font-size:13px;">9:41</span>
+            </div>
+            <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;letter-spacing:1px;">[ THE DISH — PHOTO ]</span>
+            <div style="{{ sel.detailTokenStyle }}">{{ sel.rank }}</div>
+          </div>
+
+          <div style="padding:28px 30px 0;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#EA2E1B;letter-spacing:2px;font-weight:700;">RANK {{ sel.rankPad }} / 12 · THE SPICY RIGATONI INDEX</div>
+            <div style="font-size:40px;font-weight:800;letter-spacing:-1.6px;line-height:.95;margin-top:12px;">{{ sel.name }}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A9282;letter-spacing:1px;margin-top:12px;">{{ sel.hood }} · {{ sel.dist }}</div>
+
+            <div style="font-family:'Newsreader',serif;font-style:italic;font-size:24px;line-height:1.32;color:#2a261f;margin:24px 0 26px;border-left:3px solid #EA2E1B;padding-left:18px;">{{ sel.line }}</div>
+
+            <div style="border-top:1px solid #DDD5C4;">
+              <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #DDD5C4;font-family:'JetBrains Mono',monospace;font-size:12px;"><span style="color:#9A9282;letter-spacing:1px;">THE ORDER</span><span style="font-weight:500;">Rigatoni alla vodka</span></div>
+              <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #DDD5C4;font-family:'JetBrains Mono',monospace;font-size:12px;"><span style="color:#9A9282;letter-spacing:1px;">THE WAIT</span><span style="font-weight:500;">{{ sel.wait }}</span></div>
+              <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #DDD5C4;font-family:'JetBrains Mono',monospace;font-size:12px;"><span style="color:#9A9282;letter-spacing:1px;">RESERVATION</span><span style="font-weight:500;">{{ sel.resy }}</span></div>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:26px;">
+              <div style="flex:1;background:#EA2E1B;color:#F5F0E6;border-radius:14px;padding:17px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:1px;">DIRECTIONS →</div>
+              <div style="width:56px;border:2px solid #17130F;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;">↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 04 SHARE CARD ============ -->
+    <div style="display:flex;flex-direction:column;gap:20px;flex:0 0 auto;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#6E675A;letter-spacing:1.5px;">04 — SHARE CARD / THE POSTER</div>
+      <div style="width:512px;height:700px;background:#F3EDDF;border:3px solid #17130F;border-radius:6px;padding:40px 42px;display:flex;flex-direction:column;box-shadow:0 46px 90px -40px rgba(20,15,10,.5);">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:1.5px;border-bottom:2px solid #17130F;padding-bottom:16px;">
+          <span style="display:flex;align-items:center;gap:9px;"><span style="width:11px;height:11px;background:#EA2E1B;border-radius:50%;"></span>PLATE</span>
+          <span style="color:#6E675A;">THE DEFINITIVE NYC INDEX</span>
+        </div>
+
+        <div style="margin-top:30px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#EA2E1B;letter-spacing:3px;font-weight:700;">RANKED · 12 SPOTS</div>
+          <div style="font-size:76px;font-weight:800;letter-spacing:-3.5px;line-height:.84;margin-top:14px;">SPICY<br>RIGATONI</div>
+        </div>
+
+        <div style="flex:1;margin-top:32px;">
+          <sc-for list="{{ top5 }}" as="t" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:16px;padding:11px 0;border-top:1px solid #DDD5C4;">
+              <span style="{{ t.tokenStyle }}">{{ t.rank }}</span>
+              <span style="flex:1;font-size:23px;font-weight:700;letter-spacing:-.5px;">{{ t.name }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;letter-spacing:1px;">{{ t.hood }}</span>
+            </div>
+          </sc-for>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A9282;letter-spacing:1px;padding-top:11px;border-top:1px solid #DDD5C4;">+ 7 MORE ON THE FULL MAP</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E675A;letter-spacing:1px;border-top:2px solid #17130F;padding-top:16px;">
+          <span>UPDATED JUL 2026</span>
+          <span>plate.nyc</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:2340,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  state = { sel: 1 };
+
+  get spots() {
+    return [
+      { rank: 1,  name: 'Carbone',   hood: 'GREENWICH VILLAGE', dist: '0.4 MI', x: 45, y: 50, wait: 'A reservation bloodsport', resy: 'Essential',
+        line: 'The pinwheel one. The rank everyone else is chasing.' },
+      { rank: 2,  name: 'Rezdôra',   hood: 'FLATIRON', dist: '0.9 MI', x: 57, y: 37, wait: '45 min at the bar', resy: 'Strongly advised',
+        line: 'A Modena line cook\u2019s precision. Not a milliliter of cream wasted.' },
+      { rank: 3,  name: 'Don Angie', hood: 'WEST VILLAGE', dist: '1.1 MI', x: 33, y: 58, wait: 'Book two weeks out', resy: 'Essential',
+        line: 'The lasagna gets the camera. The rigatoni gets the rank.' },
+      { rank: 4,  name: 'San Sabino', hood: 'WEST VILLAGE', dist: '1.2 MI', x: 63, y: 46, wait: 'Walk-ins after 9', resy: 'Advised',
+        line: 'Seafood house that snuck a great vodka sauce onto the menu.' },
+      { rank: 5,  name: 'Lilia',     hood: 'WILLIAMSBURG', dist: '3.8 MI', x: 20, y: 79, wait: 'Camp out at open', resy: 'Essential',
+        line: 'Missy Robbins doesn\u2019t do vodka sauce halfway.' },
+      { rank: 6,  name: 'Misi',      hood: 'WILLIAMSBURG', dist: '3.9 MI', x: 27, y: 86, wait: 'Manageable early', resy: 'Advised',
+        line: 'Lilia\u2019s louder little sister. Garlicky, unbothered.' },
+      { rank: 7,  name: 'L\u2019Artusi', hood: 'WEST VILLAGE', dist: '1.3 MI', x: 39, y: 50, wait: 'Bar seats turn fast', resy: 'Advised',
+        line: 'The West Village default that quietly over-delivers.' },
+      { rank: 8,  name: 'Torrisi',   hood: 'NOLITA', dist: '1.4 MI', x: 50, y: 62, wait: 'Long, but civilized', resy: 'Essential',
+        line: 'Old-school red-sauce theater with a real chili kick.' },
+      { rank: 9,  name: 'Rubirosa',  hood: 'NOLITA', dist: '1.5 MI', x: 54, y: 68, wait: 'The line is real', resy: 'Walk-in only',
+        line: 'Tourist line out front. Locals know it earns the wait.' },
+      { rank: 10, name: 'Popina',    hood: 'CARROLL GARDENS', dist: '4.5 MI', x: 43, y: 78, wait: 'Easy on weeknights', resy: 'Advised',
+        line: 'Carroll Gardens sleeper. No fuss, all sauce.' },
+      { rank: 11, name: 'Faun',      hood: 'PROSPECT HEIGHTS', dist: '5.1 MI', x: 70, y: 82, wait: 'Rarely a wait', resy: 'Advised',
+        line: 'Prospect Heights\u2019 quiet flex. Worth the C train.' },
+      { rank: 12, name: 'Tanoreen',  hood: 'BAY RIDGE', dist: '6.2 MI', x: 33, y: 93, wait: 'Just show up', resy: 'Optional',
+        line: 'A Bay Ridge detour, fully earned. The outlier pick.' },
+    ];
+  }
+
+  mapBase() {
+    const R = React.createElement;
+    const kids = [];
+    let k = 0;
+    kids.push(R('rect', { key: 'land', x: 0, y: 0, width: 390, height: 300, fill: '#ECE5D4' }));
+    const grid = [];
+    for (let x = -140; x <= 540; x += 25) grid.push(R('line', { key: 'v' + k++, x1: x, y1: -160, x2: x, y2: 460, stroke: '#E3DBC8', strokeWidth: 1 }));
+    for (let y = -140; y <= 460; y += 21) grid.push(R('line', { key: 'h' + k++, x1: -140, y1: y, x2: 540, y2: y, stroke: '#E3DBC8', strokeWidth: 1 }));
+    [-40, 50, 140, 230, 320].forEach((x, i) => grid.push(R('line', { key: 'av' + i, x1: x, y1: -160, x2: x, y2: 460, stroke: '#D8CFB9', strokeWidth: 2.6 })));
+    kids.push(R('g', { key: 'grid', transform: 'rotate(-28 195 150)' }, grid));
+    kids.push(R('rect', { key: 'park', x: 236, y: 40, width: 60, height: 118, rx: 3, fill: '#DBE0C6' }));
+    kids.push(R('path', { key: 'water', d: 'M330 -10 L410 -10 L410 320 L372 320 Z', fill: '#DADFD9' }));
+    kids.push(R('path', { key: 'water2', d: 'M-10 262 L410 300 L410 320 L-10 320 Z', fill: '#DADFD9' }));
+    return R('svg', { viewBox: '0 0 390 300', width: '100%', height: '100%', preserveAspectRatio: 'xMidYMid slice', style: { display: 'block', position: 'absolute', inset: 0 } }, kids);
+  }
+
+  select(rank) { this.setState({ sel: rank }); }
+
+  pinStyle(s, selected) {
+    const base = {
+      position: 'absolute', left: s.x + '%', top: s.y + '%',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      borderRadius: '50%', cursor: 'pointer', border: 'none', padding: 0,
+      fontFamily: "'JetBrains Mono', monospace", fontWeight: 700,
+      animation: 'pindrop .5s cubic-bezier(.2,.85,.3,1) backwards',
+      animationDelay: (s.rank * 0.05) + 's',
+      transition: 'box-shadow .18s ease',
+    };
+    let size, sty;
+    if (s.rank === 1) { size = 46; sty = { background: '#EA2E1B', color: '#F5F0E6', fontSize: '18px', boxShadow: '0 6px 16px rgba(234,46,27,.45)', zIndex: 30 }; }
+    else if (s.rank <= 3) { size = 34; sty = { background: '#17130F', color: '#F3EDDF', fontSize: '14px', zIndex: 20 }; }
+    else { size = 26; sty = { background: '#F3EDDF', color: '#8f8878', fontSize: '11px', fontWeight: 600, border: '1.6px solid #C9C0AE', zIndex: 10 }; }
+    Object.assign(base, sty, { width: size + 'px', height: size + 'px', marginLeft: (-size / 2) + 'px', marginTop: (-size / 2) + 'px' });
+    if (selected) {
+      base.boxShadow = '0 0 0 4px rgba(234,46,27,.28)' + (s.rank === 1 ? ',0 6px 16px rgba(234,46,27,.45)' : '');
+      base.zIndex = 50;
+      if (s.rank > 3) { base.border = '1.6px solid #EA2E1B'; base.color = '#EA2E1B'; }
+    }
+    return base;
+  }
+
+  rowStyle(selected) {
+    return {
+      display: 'flex', alignItems: 'flex-start', gap: '14px', width: '100%',
+      padding: '15px 28px', border: 'none', borderBottom: '1px solid #E4DCCA',
+      background: selected ? 'rgba(234,46,27,.06)' : 'transparent',
+      borderLeft: selected ? '3px solid #EA2E1B' : '3px solid transparent',
+      cursor: 'pointer', textAlign: 'left', fontFamily: "'Bricolage Grotesque', sans-serif", color: '#17130F',
+    };
+  }
+
+  tokenStyle(rank, selected) {
+    const t = {
+      flex: '0 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: '30px', height: '30px', borderRadius: '50%', marginTop: '2px',
+      fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '13px',
+    };
+    if (rank === 1) Object.assign(t, { background: '#EA2E1B', color: '#F5F0E6' });
+    else if (rank <= 3) Object.assign(t, { background: '#17130F', color: '#F3EDDF' });
+    else Object.assign(t, { background: 'transparent', color: selected ? '#EA2E1B' : '#8f8878', border: '1.6px solid ' + (selected ? '#EA2E1B' : '#C9C0AE'), fontSize: '12px', fontWeight: 600 });
+    return t;
+  }
+
+  posterTokenStyle(rank) {
+    const t = {
+      flex: '0 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: '34px', height: '34px', borderRadius: '50%',
+      fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '15px',
+    };
+    if (rank === 1) Object.assign(t, { background: '#EA2E1B', color: '#F5F0E6' });
+    else Object.assign(t, { background: '#17130F', color: '#F3EDDF' });
+    return t;
+  }
+
+  detailTokenStyle(rank) {
+    const first = rank === 1;
+    return {
+      position: 'absolute', right: '26px', bottom: '-30px', zIndex: 40,
+      width: '76px', height: '76px', borderRadius: '50%',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: '32px',
+      background: first ? '#EA2E1B' : '#17130F', color: '#F5F0E6',
+      boxShadow: '0 10px 24px rgba(20,15,10,.35)', border: '3px solid #F3EDDF',
+    };
+  }
+
+  renderVals() {
+    const sel = this.state.sel;
+    const spots = this.spots;
+    const selSpot = spots.find(s => s.rank === sel) || spots[0];
+
+    const featured = [
+      { n: '01', name: 'The Spicy Rigatoni Index', meta: '12 SPOTS · MANHATTAN + BK', tag: 'THIS WEEK', active: true },
+      { n: '02', name: 'The Soup Dumpling Map', meta: '12 SPOTS · FLUSHING + MANHATTAN', tag: '' },
+      { n: '03', name: 'The Smash Burger Ranking', meta: '12 SPOTS · FIVE BOROUGHS', tag: '' },
+      { n: '04', name: 'The B.E.C. Atlas', meta: '12 SPOTS · ALL CITY', tag: '' },
+    ].map(f => ({
+      ...f,
+      numColor: f.active ? '#EA2E1B' : '#9A9282',
+      rowStyle: {
+        padding: '18px 14px', margin: '0 -14px', borderRadius: '12px',
+        borderBottom: '1px solid #E4DCCA',
+        background: f.active ? 'rgba(234,46,27,.05)' : 'transparent',
+      },
+      tagStyle: f.tag ? {
+        fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', fontWeight: 700, letterSpacing: '1px',
+        color: '#F5F0E6', background: '#EA2E1B', padding: '4px 7px', borderRadius: '5px', whiteSpace: 'nowrap', alignSelf: 'center',
+      } : { display: 'none' },
+    }));
+
+    return {
+      mapBase: this.mapBase(),
+      pins: spots.map(s => ({ rank: s.rank, style: this.pinStyle(s, s.rank === sel), onClick: () => this.select(s.rank) })),
+      rows: spots.map(s => ({
+        rank: s.rank, name: s.name, hood: s.hood, dist: s.dist, line: s.line,
+        rowStyle: this.rowStyle(s.rank === sel),
+        tokenStyle: this.tokenStyle(s.rank, s.rank === sel),
+        onClick: () => this.select(s.rank),
+      })),
+      sel: {
+        rank: selSpot.rank, rankPad: String(selSpot.rank).padStart(2, '0'),
+        name: selSpot.name, hood: selSpot.hood, dist: selSpot.dist, line: selSpot.line,
+        wait: selSpot.wait, resy: selSpot.resy,
+        detailTokenStyle: this.detailTokenStyle(selSpot.rank),
+      },
+      featured,
+      top5: spots.slice(0, 5).map(s => ({ rank: s.rank, name: s.name, hood: s.hood, tokenStyle: this.posterTokenStyle(s.rank) })),
+    };
+  }
+}
+</script>
+</body>
+</html>
