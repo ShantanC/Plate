@@ -1,4 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// 04 — Share Card. A poster-quality, screenshot-ready object built to be
 /// posted. Presented as a sheet with a real "Share" export (ImageRenderer).

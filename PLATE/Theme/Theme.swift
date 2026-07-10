@@ -9,8 +9,7 @@ import SwiftUI
 extension Color {
     init(hex: String) {
         let s = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
-        var v: UInt64 = 0
-        Scanner(string: s).scanHexInt64(&v)
+        let v = UInt64(s, radix: 16) ?? 0
         let r, g, b, a: Double
         switch s.count {
         case 8: // RRGGBBAA

@@ -1,4 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// 03 — Spot Detail. Tap a pin or row and land here: rank badge, the
 /// Newsreader-italic verdict, a datasheet of the essentials, and directions.
@@ -136,6 +139,7 @@ struct SpotDetailView: View {
 
     private var safeTopInset: CGFloat {
         #if canImport(UIKit)
+        // `UIWindowScene.keyWindow` is a built-in property (iOS 15+).
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         return scenes.first?.keyWindow?.safeAreaInsets.top ?? 20
         #else
@@ -177,9 +181,3 @@ struct DiagonalStripes: View {
         }
     }
 }
-
-#if canImport(UIKit)
-private extension UIWindowScene {
-    var keyWindow: UIWindow? { windows.first { $0.isKeyWindow } }
-}
-#endif
