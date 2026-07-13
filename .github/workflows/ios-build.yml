@@ -1,0 +1,48 @@
+name: iOS Build
+
+# Compiles PLATE on a real macOS runner with the Apple toolchain — the
+# thing that can't be done on Linux. Runs on every push/PR.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (iOS Simulator)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode / Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes || true
+
+      - name: List project schemes
+        run: xcodebuild -list -project PLATE.xcodeproj
+
+      - name: Build for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project PLATE.xcodeproj \
+            -scheme PLATE \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build | xcbeautify || \
+          xcodebuild \
+            -project PLATE.xcodeproj \
+            -scheme PLATE \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build
