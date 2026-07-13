@@ -46,9 +46,11 @@ struct ShareCardView: View {
             Spacer(minLength: 0)
         }
         .background(Plate.mapBG)
-        .onAppear(perform: renderPoster)
+        .onAppear { renderPoster() }
     }
 
+    // ImageRenderer's init, `scale`, and `uiImage` are all @MainActor-isolated.
+    @MainActor
     private func renderPoster() {
         let renderer = ImageRenderer(content: PosterCard().frame(width: 512, height: 700))
         renderer.scale = 3
