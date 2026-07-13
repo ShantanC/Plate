@@ -1,18 +1,13 @@
 name: iOS Build
 
 # Compiles PLATE on a real macOS runner with the Apple toolchain — the
-# thing that can't be done on Linux. Runs on every push/PR.
-# The full xcodebuild log is pushed to the `ci-log` branch so it can be
-# retrieved over git (no API needed).
+# build that can't run on Linux. Runs on every push/PR.
 
 on:
   push:
     branches: ["**"]
   pull_request:
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
@@ -25,13 +20,10 @@ jobs:
 
       - name: Environment
         run: |
-          xcodebuild -version | tee -a build.log
-          swift --version 2>&1 | tee -a build.log
-          echo "--- schemes ---" | tee -a build.log
-          xcodebuild -list -project PLATE.xcodeproj 2>&1 | tee -a build.log
+          xcodebuild -version
+          xcodebuild -list -project PLATE.xcodeproj
 
       - name: Build for iOS Simulator
-        id: build
         run: |
           set -o pipefail
           xcodebuild \
@@ -41,14 +33,4 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            clean build 2>&1 | tee -a build.log
-
-      - name: Publish build log to ci-log branch
-        if: always()
-        run: |
-          git config user.email "ci@example.com"
-          git config user.name "PLATE CI"
-          git switch --orphan ci-log
-          git add -f build.log
-          git commit -m "CI log for ${GITHUB_SHA} (${{ steps.build.outcome }})" || echo "no changes"
-          git push -f origin ci-log
+            clean build
